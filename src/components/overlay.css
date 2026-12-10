@@ -1,0 +1,176 @@
+.ui {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  color: #eef3ff;
+  font-family: 'Zen Maru Gothic', system-ui, sans-serif;
+  z-index: 5;
+}
+.ui a, .ui button { pointer-events: auto; }
+
+/* title: top centre */
+.ui-title {
+  position: absolute;
+  top: 26px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+}
+.ui-title h1 {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-shadow: 0 0 28px rgba(120, 180, 255, 0.6);
+}
+.ui-title p {
+  margin: 4px 0 0;
+  font-size: clamp(10px, 1vw, 13px);
+  letter-spacing: 0.52em;
+  text-indent: 0.52em;
+  opacity: 0.72;
+}
+
+/* identity: top left, links slide out on hover */
+.ui-id {
+  position: absolute;
+  top: 26px;
+  left: 32px;
+  pointer-events: auto;
+  padding: 4px 14px 10px 0;
+}
+.ui-name { font-size: 16px; font-weight: 700; letter-spacing: 0.08em; }
+.ui-role { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.62; margin-top: 3px; }
+.ui-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.ui-id:hover .ui-links, .ui-id:focus-within .ui-links { opacity: 1; transform: none; }
+.ui-links a {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  color: #eef3ff;
+  border-radius: 50%;
+  border: 1px solid rgba(190, 210, 255, 0.28);
+  background: rgba(120, 150, 255, 0.1);
+  backdrop-filter: blur(6px);
+  transition: background 0.2s, transform 0.2s;
+}
+.ui-links a:hover { background: rgba(140, 170, 255, 0.32); transform: translateY(-2px); }
+.ui-links svg { width: 15px; height: 15px; }
+
+/* travel bar: bottom centre */
+.ui-travel {
+  position: absolute;
+  bottom: 54px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  max-width: 96vw;
+}
+.ui-travel button {
+  font: inherit;
+  color: #dfe8ff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-width: 64px;
+  padding: 6px 9px 7px;
+  white-space: nowrap;
+  border-radius: 14px;
+  border: 1px solid rgba(180, 200, 255, 0.2);
+  background: rgba(20, 28, 60, 0.38);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: background 0.25s, border-color 0.25s, transform 0.25s;
+}
+.ui-travel button .jp { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; }
+.ui-travel button span:last-child { font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.66; }
+.ui-travel button:hover { background: rgba(110, 140, 255, 0.3); transform: translateY(-2px); }
+.ui-travel button[aria-pressed='true'] {
+  background: rgba(130, 170, 255, 0.36);
+  border-color: rgba(200, 220, 255, 0.7);
+  box-shadow: 0 0 22px rgba(120, 170, 255, 0.35);
+}
+
+.ui-hint {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  opacity: 0.5;
+  white-space: nowrap;
+}
+.ui-credits {
+  position: absolute;
+  bottom: 22px;
+  right: 30px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: #cfe0ff;
+  opacity: 0.5;
+  text-decoration: none;
+}
+.ui-credits:hover { opacity: 1; }
+
+/* 3D orbital minimap */
+.ui-map {
+  position: absolute;
+  right: 18px;
+  bottom: 92px;
+  pointer-events: auto;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 50%, rgba(40, 34, 86, 0.5), rgba(10, 8, 28, 0.62));
+  border: 1px solid rgba(190, 205, 255, 0.2);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+.ui-map canvas { display: block; cursor: grab; }
+.ui-map span {
+  position: absolute;
+  left: 12px;
+  top: 9px;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  color: rgba(225, 232, 255, 0.6);
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .ui-map { transform: scale(0.7); transform-origin: bottom right; bottom: 120px; right: 10px; }
+}
+
+/* intro: only the title is shown while the camera flies in from outside the galaxy */
+.ui-id, .ui-travel, .ui-map, .ui-hint, .ui-credits { transition: opacity 1.6s ease; }
+.ui-intro .ui-id, .ui-intro .ui-travel, .ui-intro .ui-map, .ui-intro .ui-hint, .ui-intro .ui-credits { opacity: 0; pointer-events: none; }
+.ui-intro .ui-travel button, .ui-intro .ui-id a { pointer-events: none; }
+.ui-skip {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(190, 205, 255, 0.28);
+  background: rgba(14, 12, 34, 0.5);
+  color: #eef3ff;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+.ui-skip:hover { background: rgba(60, 60, 130, 0.6); }

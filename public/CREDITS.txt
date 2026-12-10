@@ -1,0 +1,25 @@
+Chiisana Wakusei — asset credits
+
+3D models
+- "FREE Low Poly Medieval Village - 5 Houses" by wErTT — CC BY 4.0
+  https://sketchfab.com/3d-models/c9f1b1ab017544d7b68c35890d27a3fc
+- "Sheep 1" by isogl — CC BY 4.0
+  https://sketchfab.com/3d-models/4e1b30d8166f4824b798b76ed74ff387
+- "Free Pack - Tree" by polyone — CC BY 4.0
+  https://sketchfab.com/3d-models/free-pack-tree-196525a9936a40c1ba7e74ce5c071d59
+- "Low Poly Nature Free" by a_l_e_x_a_n_d_e_r — CC BY 4.0
+  https://sketchfab.com/3d-models/low-poly-nature-free-b9b9d627d62b46418ba61de1cc1df557
+- "Coconut Tree" by sujirour — CC BY 4.0
+  https://sketchfab.com/3d-models/coconut-tree-d141941578044b0f861ca83b36d4c411
+- "Humpback Whale - animated - marine mammals" by nolanfa — CC BY 4.0
+  https://sketchfab.com/3d-models/humpback-whale-animated-marine-mammals-219ed629c9394d869bbf19d443188423
+- "Robot" by bumstrum — CC BY 4.0
+  https://sketchfab.com/3d-models/robot-93c9ff1cac014cc382e8666c873cdd70
+- "Luminaris Starship" by iggy-design — CC BY 4.0
+  https://sketchfab.com/3d-models/luminaris-starship-b8001c7cf83240f383ccdbe75094e468
+- "Low Poly Camel" by DylanSpin — CC BY 4.0
+  https://sketchfab.com/3d-models/low-poly-camel-e2571167e3d846e59769b61913f1de64
+- Hexagon Kit, Fantasy Town Kit, Nature Kit, Pirate Kit by Kenney (kenney.nl) — CC0
+
+Shaders
+- Black hole / singularity raymarch adapted from https://github.com/MisterPrada/singularity (noise_deep.png from the same repo)
