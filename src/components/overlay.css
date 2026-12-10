@@ -120,10 +120,16 @@
   font-size: 11px;
   letter-spacing: 0.14em;
   color: #cfe0ff;
-  opacity: 0.5;
-  text-decoration: none;
+  opacity: 0.6;
+  background: none;
+  border: none;
+  border-bottom: 1px solid transparent;
+  padding: 2px 0;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
 }
-.ui-credits:hover { opacity: 1; }
+.ui-credits:hover, .ui-credits:focus-visible { opacity: 1; border-bottom-color: currentColor; }
 
 /* 3D orbital minimap */
 .ui-map {

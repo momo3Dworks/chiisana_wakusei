@@ -1,6 +1,7 @@
-import { useSyncExternalStore } from 'react'
+import { useCallback, useState, useSyncExternalStore } from 'react'
 import { DESTINATIONS, focus, intro } from '../world/focus.js'
 import MiniMap from './MiniMap.jsx'
+import Credits from './Credits.jsx'
 import './overlay.css'
 
 const I = {
@@ -16,8 +17,12 @@ const LINKS = [
 
 export function Overlay() {
   const current = useSyncExternalStore(focus.subscribe, focus.get)
+  const [credits, setCredits] = useState(() => location.hash === '#creditos')
+  const closeCredits = useCallback(() => setCredits(false), [])
   const introState = useSyncExternalStore(intro.subscribe, intro.get)
   return (
+    <>
+    <Credits open={credits} onClose={closeCredits} />
     <div className={`ui ${introState !== 'done' ? 'ui-intro' : ''}`}>
       {introState !== 'done' && (
         <button className="ui-skip" onClick={intro.skip}>Saltar intro ›</button>
@@ -49,7 +54,8 @@ export function Overlay() {
       <MiniMap />
 
       <div className="ui-hint">Arrastra para orbitar · Rueda para acercar · Mueve el cursor o haz click sobre el agua</div>
-      <a className="ui-credits" href="/CREDITS.txt" target="_blank" rel="noreferrer">créditos</a>
+      <button className="ui-credits" onClick={() => setCredits(true)}>créditos</button>
     </div>
+    </>
   )
 }
