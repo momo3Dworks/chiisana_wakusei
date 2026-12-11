@@ -2,6 +2,7 @@ import * as THREE from 'three/webgpu'
 import { useEffect, useRef } from 'react'
 import { DESTINATIONS, bodies, focus } from '../world/focus.js'
 import { ECL_MATRIX, HERO_ORBIT } from '../world/config.js'
+import { useT } from '../i18n.js'
 
 const SIZE = 216
 const MAX_R = 940
@@ -13,6 +14,7 @@ const _inv = new THREE.Matrix4()
 /** Rotatable 3D map of the solar system (drag = rotate, wheel = zoom, hover = name, click = travel). */
 export default function MiniMap() {
   const ref = useRef()
+  const { t } = useT()
 
   useEffect(() => {
     const cv = ref.current
@@ -179,9 +181,9 @@ export default function MiniMap() {
   }, [])
 
   return (
-    <div className="ui-map" title="Arrastra para rotar · Click en un planeta para viajar">
+    <div className="ui-map" title={t('mapTitle')}>
       <canvas ref={ref} style={{ width: SIZE, height: SIZE }} />
-      <span>MAPA ORBITAL</span>
+      <span>{t('mapLabel')}</span>
     </div>
   )
 }

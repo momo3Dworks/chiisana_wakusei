@@ -2,6 +2,7 @@ import { useCallback, useState, useSyncExternalStore } from 'react'
 import { DESTINATIONS, focus, intro } from '../world/focus.js'
 import MiniMap from './MiniMap.jsx'
 import Credits from './Credits.jsx'
+import { i18n, useT } from '../i18n.js'
 import './overlay.css'
 
 const I = {
@@ -19,13 +20,14 @@ export function Overlay() {
   const current = useSyncExternalStore(focus.subscribe, focus.get)
   const [credits, setCredits] = useState(() => location.hash === '#creditos')
   const closeCredits = useCallback(() => setCredits(false), [])
+  const { t, lang } = useT()
   const introState = useSyncExternalStore(intro.subscribe, intro.get)
   return (
     <>
     <Credits open={credits} onClose={closeCredits} />
     <div className={`ui ${introState !== 'done' ? 'ui-intro' : ''}`}>
       {introState !== 'done' && (
-        <button className="ui-skip" onClick={intro.skip}>Saltar intro ›</button>
+        <button className="ui-skip" onClick={intro.skip}>{t('skipIntro')}</button>
       )}
       <header className="ui-title">
         <h1>小さな惑星</h1>
@@ -34,7 +36,7 @@ export function Overlay() {
 
       <div className="ui-id">
         <div className="ui-name">Yeberson Orta</div>
-        <div className="ui-role">Creative Developer</div>
+        <div className="ui-role">{t('role')}</div>
         <nav className="ui-links">
           {LINKS.map(([label, href, icon]) => (
             <a key={label} href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>{icon}</a>
@@ -42,19 +44,25 @@ export function Overlay() {
         </nav>
       </div>
 
-      <nav className="ui-travel" aria-label="Destinos">
+      <nav className="ui-travel" aria-label={t('destinations')}>
         {DESTINATIONS.map((d) => (
-          <button key={d.id} onClick={() => focus.set(d.id)} aria-pressed={current === d.id} title={`Viajar a ${d.label}`}>
+          <button key={d.id} onClick={() => focus.set(d.id)} aria-pressed={current === d.id} title={`${t('travelTo')} ${d.label}`}>
             <span className="jp">{d.jp}</span>
             <span>{d.label}</span>
           </button>
         ))}
       </nav>
 
+      <div className="ui-lang" role="group" aria-label={t('language')}>
+        <button onClick={() => i18n.set('en')} aria-pressed={lang === 'en'}>EN</button>
+        <span aria-hidden="true">|</span>
+        <button onClick={() => i18n.set('es')} aria-pressed={lang === 'es'}>ES</button>
+      </div>
+
       <MiniMap />
 
-      <div className="ui-hint">Arrastra para orbitar · Rueda para acercar · Mueve el cursor o haz click sobre el agua</div>
-      <button className="ui-credits" onClick={() => setCredits(true)}>créditos</button>
+      <div className="ui-hint">{t('hint')}</div>
+      <button className="ui-credits" onClick={() => setCredits(true)}>{t('credits')}</button>
     </div>
     </>
   )

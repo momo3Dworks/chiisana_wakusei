@@ -1,5 +1,7 @@
 # 小さな惑星 · Chiisana Wakusei
 
+**Español** · [English](README.en.md)
+
 Un pequeño planeta vivo flotando en una galaxia entera, renderizado en tiempo real en el navegador con **React Three Fiber + WebGPU**.
 
 Empiezas fuera de la galaxia, caes hacia uno de sus brazos y aterrizas en Chiisana: un mundo diminuto con un pueblo, bosques, océanos que reaccionan al cursor y nubes volumétricas. Desde ahí puedes viajar al resto del sistema solar y hasta el agujero negro del centro galáctico.
@@ -16,6 +18,7 @@ Empiezas fuera de la galaxia, caes hacia uno de sus brazos y aterrizas en Chiisa
   - **Dyson** (ダイソン球), una estrella encerrada en una megaestructura.
 - **Taiyō**, el sol, y **Singularity**, el agujero negro en el núcleo de una galaxia espiral de 90 000 partículas.
 - **Intro cinematográfica**, barra de viaje entre destinos y **mapa orbital 3D** que se puede rotar.
+- Interfaz en **inglés y español**.
 
 ## Técnicas
 
@@ -57,6 +60,7 @@ Abre http://localhost:5180.
 | --- | --- |
 | `?focus=mech` | Abre directamente en un destino (`hero`, `desert`, `mech`, `water`, `neo`, `gas`, `dyson`, `sun`, `blackhole`) |
 | `?nointro` | Omite la intro |
+| `?lang=en` | Fuerza el idioma (`en` o `es`); también se cambia con el botón EN \| ES |
 | `?t=175` | Adelanta el tiempo en segundos (útil para ver la noche) |
 | `?cam=x,y,z` | Posición inicial de la cámara |
 
@@ -71,6 +75,7 @@ src/
   worlds/            Los seis mundos y el kit compartido con el que se construyen
   tsl/               Uniforms y utilidades de shader compartidas
   data/credits.js    Créditos que muestra la app
+  i18n.js            Textos en inglés y español
 public/models/       Modelos glTF
 tools/shot.mjs       Capturas en Chrome headless para verificar cambios
 ```

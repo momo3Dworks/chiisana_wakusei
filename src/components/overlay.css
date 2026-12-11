@@ -180,3 +180,35 @@
   backdrop-filter: blur(8px);
 }
 .ui-skip:hover { background: rgba(60, 60, 130, 0.6); }
+
+/* language switch: top right (stays visible during the intro) */
+.ui-lang {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(190, 205, 255, 0.22);
+  background: rgba(14, 12, 34, 0.45);
+  backdrop-filter: blur(8px);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+.ui-lang span { opacity: 0.35; }
+.ui-lang button {
+  background: none;
+  border: none;
+  padding: 2px 3px;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  opacity: 0.45;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.ui-lang button:hover { opacity: 0.85; }
+.ui-lang button[aria-pressed='true'] { opacity: 1; text-shadow: 0 0 12px rgba(140, 190, 255, 0.9); }
+.ui-lang button:focus-visible { outline: 2px solid #9fc4ff; outline-offset: 2px; border-radius: 4px; }
